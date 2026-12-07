@@ -1,0 +1,6 @@
+github.com/leprosus/golang-ttl-map v1.1.7 h1:cF4AAFDDnJTFSV+/42sKLhmMluvLdRlCGS2UaifH6UM=
+github.com/leprosus/golang-ttl-map v1.1.7/go.mod h1:4QWHJPeVBbrkhOhXdhCv9IEiyj/YzkO04/iexy4vSe0=
+github.com/maxlerebourg/crowdsec-bouncer-traefik-plugin v1.8.2 h1:HzrVrb4/jtVoEYMwxuVk1zXaMKRm/8PajU648VaLQs0=
+github.com/maxlerebourg/crowdsec-bouncer-traefik-plugin v1.8.2/go.mod h1:dRsPrPRa81E2EShwGUhR2TrGepFcbxCZrT86awENz0U=
+github.com/maxlerebourg/simpleredis v1.0.12 h1:VsJpk2l8U9QqxOWbYnEXbrs7iSNZFm2fNmFvlxYlQNk=
+github.com/maxlerebourg/simpleredis v1.0.12/go.mod h1:lT4LX02SOsE9PxUcSrz1QW5ZnO86gPbaiYBxmtcXEls=

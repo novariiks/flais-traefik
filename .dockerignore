@@ -1,0 +1,7 @@
+**
+!Dockerfile
+!go.mod
+!go.sum
+!plugins.go
+!scripts/
+!scripts/install-plugins.sh

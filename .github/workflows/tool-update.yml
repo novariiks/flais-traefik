@@ -1,0 +1,30 @@
+name: Tool updates
+on:
+  schedule:
+    - cron: '23 7 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4.4.0
+      - uses: jdx/mise-action@v3.6.3
+      - run: mise run tools:update
+      - name: Validate proposed update
+        run: mise run check
+      - uses: peter-evans/create-pull-request@v7.0.11
+        with:
+          branch: dependencies/tools
+          add-paths: mise.toml
+          commit-message: 'deps: update tools'
+          title: 'deps: update tools'
+          body: |
+            Updates pinned mise development tools.
+            Build and offline smoke test passed on the update runner.
+            Review upstream release notes and run Image CI before merging.

@@ -1,0 +1,23 @@
+# Overlay for Traefik Helm chart 43.0.0. No deployment is performed here.
+image:
+  registry: ghcr.io
+  repository: novariiks/flais-traefik
+  # Print the current tag with: mise exec -- python scripts/image.py tag
+  tag: 3.8.0-plugins-feb767b78b33
+versionOverride: v3.8.0
+experimental:
+  plugins: {}
+  localPlugins: {}
+# Register via CLI: chart localPlugins entries mount over bundled sources.
+# Merge with existing additionalArguments in the infrastructure repository.
+additionalArguments:
+  - --experimental.localplugins.crowdsec-bouncer.modulename=github.com/maxlerebourg/crowdsec-bouncer-traefik-plugin
+  - --experimental.abortOnPluginFailure=true
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 65532
+  runAsGroup: 65532
+  readOnlyRootFilesystem: true
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop: [ALL]

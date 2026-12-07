@@ -1,0 +1,71 @@
+[tools]
+python = "3.13.11"
+shellcheck = "0.11.0"
+shfmt = "3.12.0"
+go = "1.25.5"
+"go:github.com/rhysd/actionlint/cmd/actionlint" = "1.7.11"
+hadolint = "2.14.0"
+"pipx:yamllint" = "1.37.1"
+"pipx:ruff" = "0.14.8"
+yq = "4.49.2"
+
+[tasks.lint]
+description = "Run all lint checks"
+depends = ["lint:*"]
+
+[tasks."lint:hadolint"]
+description = "Lint the Dockerfile"
+run = "hadolint Dockerfile"
+
+[tasks."lint:actionlint"]
+description = "Lint GitHub Actions workflows"
+run = "actionlint"
+
+[tasks."lint:shellcheck"]
+description = "Lint shell scripts"
+run = "shellcheck scripts/*.sh"
+
+[tasks."lint:shfmt"]
+description = "Check shell formatting"
+run = "shfmt -d -i 2 scripts/*.sh"
+
+[tasks."lint:ruff"]
+description = "Lint Python scripts and tests"
+run = "ruff check scripts tests"
+
+[tasks."lint:ruff-format"]
+description = "Check Python formatting"
+run = "ruff format --check scripts tests"
+
+[tasks."lint:yamllint"]
+description = "Lint YAML files"
+run = "yamllint ."
+
+[tasks."lint:gomod"]
+description = "Check Go module consistency"
+run = "go mod tidy -diff"
+
+[tasks."lint:gofmt"]
+description = "Check Go formatting"
+run = "test -z \"$(gofmt -l plugins.go)\""
+
+[tasks.fmt]
+description = "Format Python and shell scripts"
+run = ["ruff format scripts tests", "shfmt -w -i 2 scripts/*.sh", "gofmt -w plugins.go"]
+
+[tasks.build]
+description = "Build image with the checksum-verified plugin source"
+run = "python scripts/image.py"
+
+[tasks.smoke]
+description = "Test the built image without internet, as a non-root user"
+run = "python tests/smoke.py"
+
+[tasks.check]
+description = "Run the same validation as CI"
+depends = ["lint"]
+run = ["mise run build", "mise run smoke"]
+
+[tasks."tools:update"]
+description = "Propose new tool pins in this project only"
+run = "mise upgrade --bump --no-global --no-prune"
