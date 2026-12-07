@@ -1,8 +1,17 @@
 name: Image
 on:
-  pull_request:
   push:
     branches: [main]
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - go.mod
+      - go.sum
+      - plugins.go
+      - scripts/**
+      - tests/**
+      - mise.toml
+      - .yamllint.yml
   workflow_dispatch:
 permissions:
   contents: read
