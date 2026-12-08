@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
     paths:
+      - .github/workflows/image.yml
+      - .github/workflows/actions.lock
       - Dockerfile
       - .dockerignore
       - go.mod
