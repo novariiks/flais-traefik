@@ -5,7 +5,7 @@ COPY go.mod go.sum plugins.go ./
 COPY scripts/install-plugins.sh scripts/install-plugins.sh
 RUN sh scripts/install-plugins.sh
 
-FROM traefik:v3.8.0@sha256:00c9734983e74ae35a1fc18eaee9e9da13f3dde95c4e45b3b8c3b60e0dbd2d17
+FROM traefik:v3.8.2@sha256:941d9c397e4e3a22376d0c7d188c441375f42ff6314330a67ab9ea5a21c32968
 # Traefik resolves plugins-local relative to its working directory.
 WORKDIR /
 COPY --from=plugin /plugins-local /plugins-local
